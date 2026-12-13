@@ -14,10 +14,13 @@ ENTRY = (
 )
 
 
+MAX_CHARS = 199
+
+
 def check_entry(text: str) -> str:
     # The gate accepts 1..199 characters on a single line; fail loudly
     # here rather than silently handing the judge an invalid entry.
-    if not 1 <= len(text) <= 199:
+    if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError(f"entry must be 1..199 characters, got {len(text)}")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be exactly one line")
